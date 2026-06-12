@@ -11,10 +11,17 @@ export function LoginForm() {
   const router = useRouter();
   const setAuth = useAuthStore((state) => state.setAuth);
   
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [formData, setFormData] = useState({
+    email: '',
+    password: ''
+  });
+  
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,73 +29,71 @@ export function LoginForm() {
     setIsLoading(true);
 
     try {
-      const res = await api.post('/auth/login', { email, password });
+      const res = await api.post('/auth/login', formData);
       const { user, accessToken } = res.data.data;
       setAuth(user, accessToken);
       router.push('/dashboard');
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to login');
+      setError(err.response?.data?.error || 'Invalid credentials');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="w-full max-w-md mx-auto relative group page-transition">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
-      
-      <div className="relative p-8 base-card">
-        <div className="mb-8 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Welcome Back</h2>
-          <p className="text-sm text-zinc-400 mt-2">Sign in to your Memoria account</p>
+    <div className="w-full page-transition">
+      <div className="mb-10 text-left">
+        <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900">Welcome back</h2>
+        <p className="text-sm text-zinc-500 mt-2">Sign in to your Memoria account.</p>
+      </div>
+
+      {error && (
+        <div className="mb-6 p-4 bg-red-50 border border-red-100 text-red-600 text-sm rounded-xl">
+          {error}
         </div>
+      )}
 
-        {error && (
-          <div className="mb-6 p-3 bg-red-500/10 border border-red-500/20 text-red-500 text-sm rounded-lg text-center">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="space-y-1">
-            <label className="ui-label">Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="ui-input"
-              required
-            />
-          </div>
-          
-          <div className="space-y-1">
-            <div className="flex items-center justify-between">
-              <label className="ui-label mb-0">Password</label>
-            </div>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="ui-input mt-1.5"
-              required
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full flex justify-center mt-6 primary-btn disabled:opacity-70 disabled:cursor-not-allowed"
-          >
-            {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Sign In'}
-          </button>
-        </form>
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="space-y-1">
+          <label className="ui-label text-zinc-600">Email</label>
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            className="ui-input bg-white"
+            placeholder="john@university.edu"
+            required
+          />
+        </div>
         
-        <div className="mt-8 text-center text-sm text-zinc-400">
-          Don't have an account?{' '}
-          <Link href="/register" className="font-semibold text-violet-400 hover:text-violet-300 hover:underline transition">
-            Create one
-          </Link>
+        <div className="space-y-1">
+          <label className="ui-label text-zinc-600">Password</label>
+          <input
+            type="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            className="ui-input bg-white"
+            placeholder="••••••••"
+            required
+          />
         </div>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full flex justify-center mt-8 primary-btn text-base py-3 disabled:opacity-70 disabled:cursor-not-allowed"
+        >
+          {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Sign In'}
+        </button>
+      </form>
+      
+      <div className="mt-8 text-center text-sm text-zinc-500">
+        Don't have an account?{' '}
+        <Link href="/register" className="font-semibold text-blue-600 hover:text-blue-700 hover:underline transition">
+          Create one now
+        </Link>
       </div>
     </div>
   );

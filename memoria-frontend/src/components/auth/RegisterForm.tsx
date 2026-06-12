@@ -43,86 +43,86 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto relative group mt-8 page-transition">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-violet-600 rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
-      
-      <div className="relative p-8 base-card">
-        <div className="mb-8 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Create Account</h2>
-          <p className="text-sm text-zinc-400 mt-2">Join Memoria today</p>
+    <div className="w-full page-transition">
+      <div className="mb-10 text-left">
+        <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900">Create an account</h2>
+        <p className="text-sm text-zinc-500 mt-2">Enter your details to get started with Memoria.</p>
+      </div>
+
+      {error && (
+        <div className="mb-6 p-4 bg-red-50 border border-red-100 text-red-600 text-sm rounded-xl">
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="space-y-1">
+          <label className="ui-label text-zinc-600">Full Name</label>
+          <input
+            type="text"
+            name="full_name"
+            value={formData.full_name}
+            onChange={handleChange}
+            className="ui-input bg-white"
+            placeholder="John Doe"
+            required
+          />
         </div>
 
-        {error && (
-          <div className="mb-6 p-3 bg-red-500/10 border border-red-500/20 text-red-500 text-sm rounded-lg text-center">
-            {error}
-          </div>
-        )}
+        <div className="space-y-1">
+          <label className="ui-label text-zinc-600">Username</label>
+          <input
+            type="text"
+            name="username"
+            value={formData.username}
+            onChange={handleChange}
+            className="ui-input bg-white"
+            placeholder="johndoe"
+            required
+          />
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1">
-            <label className="ui-label">Full Name</label>
-            <input
-              type="text"
-              name="full_name"
-              value={formData.full_name}
-              onChange={handleChange}
-              className="ui-input"
-              required
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="ui-label">Username</label>
-            <input
-              type="text"
-              name="username"
-              value={formData.username}
-              onChange={handleChange}
-              className="ui-input"
-              required
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="ui-label">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="ui-input"
-              required
-            />
-          </div>
-          
-          <div className="space-y-1">
-            <label className="ui-label">Password</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              className="ui-input"
-              minLength={8}
-              required
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full flex justify-center mt-6 primary-btn disabled:opacity-70 disabled:cursor-not-allowed"
-          >
-            {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Sign Up'}
-          </button>
-        </form>
+        <div className="space-y-1">
+          <label className="ui-label text-zinc-600">Email</label>
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            className="ui-input bg-white"
+            placeholder="john@university.edu"
+            required
+          />
+        </div>
         
-        <div className="mt-8 text-center text-sm text-zinc-400">
-          Already have an account?{' '}
-          <Link href="/login" className="font-semibold text-violet-400 hover:text-violet-300 hover:underline transition">
-            Sign in
-          </Link>
+        <div className="space-y-1">
+          <label className="ui-label text-zinc-600">Password</label>
+          <input
+            type="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            className="ui-input bg-white"
+            placeholder="••••••••"
+            minLength={8}
+            required
+          />
         </div>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full flex justify-center mt-8 primary-btn text-base py-3 disabled:opacity-70 disabled:cursor-not-allowed"
+        >
+          {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Create Account'}
+        </button>
+      </form>
+      
+      <div className="mt-8 text-center text-sm text-zinc-500">
+        Already have an account?{' '}
+        <Link href="/login" className="font-semibold text-blue-600 hover:text-blue-700 hover:underline transition">
+          Sign in here
+        </Link>
       </div>
     </div>
   );
